@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Zeeshan's Portfolio</title>
+
+    <!-- Modern Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- 🌌 SPACE CANVAS -->
+<canvas id="space-bg"></canvas>
+
+
+<!-- LEFT SIDEBAR -->
+<div class="left">
+
+    <img src="profile.jpg" class="profile-img">
+
+    <h1>Syed Zeeshan Kabir</h1>
+
+    <div class="buttons">
+        <a href="https://www.linkedin.com/in/syed-zeeshan-kabir-szk001" target="_blank">LinkedIn</a>
+        <a href="RESUME01.pdf" download>Resume</a>
+    </div>
+
+</div>
+
+
+
+<!-- RIGHT CONTENT -->
+<div class="right">
+
+    <section>
+        <h2>Summary</h2>
+        <p>
+            Strongly interested in embedded systems and space technology.
+            Actively learning firmware, hardware interfacing and communication
+            protocols through projects and coursework.
+        </p>
+    </section>
+
+
+    <section>
+        <h2>Education</h2>
+        <p>
+            <b>Mahindra University, Hyderabad</b><br>
+            B.Tech – Electronics & Computer Engineering (ECM)<br>
+            Expected Graduation: July 2028
+        </p>
+    </section>
+
+
+    <section>
+        <h2>Skills</h2>
+        <ul>
+            <li>Breadboard-based circuit design</li>
+            <li>Intermediate C programming</li>
+            <li>Electronics soldering & assembly</li>
+            <li>AutoCAD 2D drafting</li>
+            <li>ARM processor fundamentals</li>
+            <li>PCB Design & Embedded Hardware</li>
+        </ul>
+    </section>
+
+
+    <!-- PROJECTS -->
+    <section>
+        <h2>Projects (click to expand)</h2>
+
+        <div class="project" onclick="toggle(this)">
+            <h3>Smart Home Automation & Security System</h3>
+            <div class="project-content">
+                Embedded system for appliance automation, sensor integration and security monitoring.
+            </div>
+        </div>
+
+        <div class="project" onclick="toggle(this)">
+            <h3>Ambient Light Sensing using Arduino ADC</h3>
+            <div class="project-content">
+                Photoresistor-based automatic lighting using ADC conversion.
+            </div>
+        </div>
+
+        <div class="project" onclick="toggle(this)">
+            <h3>Custom ESP8266 IoT Sensor PCB</h3>
+            <div class="project-content">
+                Designed battery-powered ESP-12F PCB with charging circuit, regulation and sensor integration.
+            </div>
+        </div>
+
+        <div class="project" onclick="toggle(this)">
+            <h3>Real-Time IoT Telemetry + GPS Tracking</h3>
+            <div class="project-content">
+                Environmental and GPS data uploaded to cloud for real-time monitoring.
+            </div>
+        </div>
+    </section>
+
+
+    <!-- LANGUAGES -->
+    <section>
+        <h2>Languages</h2>
+
+        <div class="bar-label">English</div>
+        <div class="bar"><div style="width:100%"></div></div>
+
+        <div class="bar-label">Hindi</div>
+        <div class="bar"><div style="width:100%"></div></div>
+
+        <div class="bar-label">Telugu</div>
+        <div class="bar"><div style="width:60%"></div></div>
+
+        <div class="bar-label">French</div>
+        <div class="bar"><div style="width:25%"></div></div>
+    </section>
+
+</div>
+
+
+
+<!-- Toggle projects -->
+<script>
+function toggle(el){
+    el.classList.toggle("active");
+}
+</script>
+
+
+
+<!-- 🌌 Stars + Satellite -->
+<script>
+const canvas = document.getElementById("space-bg");
+const ctx = canvas.getContext("2d");
+
+function resize(){
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+resize();
+window.onresize = resize;
+
+
+/* ⭐ Stars */
+const stars = [];
+for(let i=0;i<260;i++){
+    stars.push({
+        x: Math.random()*canvas.width,
+        y: Math.random()*canvas.height,
+        r: Math.random()*2,
+        s: Math.random()*0.8+0.2
+    });
+}
+
+
+/* 🛰️ Satellite */
+const sat = {
+    x: -80,
+    y: 100,
+    speed: 0.6
+};
+
+function drawSatellite(){
+    ctx.save();
+    ctx.translate(sat.x, sat.y);
+
+    ctx.strokeStyle="white";
+    ctx.lineWidth=2;
+
+    ctx.strokeRect(-8,-6,16,12);   // body
+    ctx.strokeRect(-26,-4,16,8);   // panel
+    ctx.strokeRect(10,-4,16,8);    // panel
+
+    ctx.beginPath();
+    ctx.moveTo(0,-6);
+    ctx.lineTo(0,-14);
+    ctx.stroke();
+
+    ctx.restore();
+}
+
+
+function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    ctx.fillStyle="white";
+
+    for(let s of stars){
+        s.y += s.s;
+        if(s.y>canvas.height) s.y=0;
+
+        ctx.beginPath();
+        ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+        ctx.fill();
+    }
+
+    sat.x += sat.speed;
+    sat.y += 0.15;
+
+    if(sat.x > canvas.width+80){
+        sat.x = -80;
+        sat.y = Math.random()*canvas.height*0.6;
+    }
+
+    drawSatellite();
+
+    requestAnimationFrame(draw);
+}
+
+draw();
+</script>
+
+</body>
+</html>
